@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sheru Download - उपयोगी और मुफ्त फाइलें डाउनलोड करें।">
+<title>Sheru Download</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#172033;--muted:#667085;--blue:#3157d5;--card:#fff;--line:#e6eaf2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#14245b,#3157d5);color:white;padding:34px 18px 42px;text-align:center}
+.brand{font-size:30px;font-weight:800;letter-spacing:.3px}.tag{margin:8px 0 20px;color:#dce5ff}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+.search{width:min(100%,560px);padding:14px 16px;border:0;border-radius:12px;font-size:16px;outline:none}
+main{padding:28px 0 48px}.intro{text-align:center;margin-bottom:22px}.intro h1{font-size:24px;margin:0 0 8px}.intro p{color:var(--muted);margin:0}
+.filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 15px;cursor:pointer;color:var(--ink)}
+.filter.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #1d2c5010}
+.icon{font-size:28px}.card h2{font-size:18px;margin:10px 0 6px}.card p{font-size:14px;color:var(--muted);line-height:1.5;min-height:40px}
+.download{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:11px 15px;border-radius:10px;font-weight:700;font-size:14px}
+.note{background:#fff8e7;border:1px solid #f4dfaa;color:#725416;border-radius:12px;padding:14px;margin-top:22px;font-size:13px;line-height:1.5}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:480px){.brand{font-size:26px}.intro h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🐾 SHERU DOWNLOAD</div>
+  <div class="tag">आपकी उपयोगी फाइलें, एक ही जगह</div>
+  <input class="search" id="search" type="search" placeholder="फाइल खोजें..." aria-label="फाइल खोजें">
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>डाउनलोड सेंटर</h1>
+    <p>अपनी पसंद की फाइल चुनें और डाउनलोड करें।</p>
+  </section>
+  <nav class="filters" aria-label="फाइल श्रेणियां">
+    <button class="filter active" data-filter="all">सभी</button>
+    <button class="filter" data-filter="video">वीडियो</button>
+    <button class="filter" data-filter="image">इमेज</button>
+    <button class="filter" data-filter="pdf">PDF</button>
+    <button class="filter" data-filter="audio">ऑडियो</button>
+  </nav>
+  <section class="grid" id="files">
+    <!-- नीचे दिए उदाहरणों में href को अपनी फाइल के सीधे डाउनलोड लिंक से बदलें। -->
+    <article class="card" data-category="video" data-name="sample video demo">
+      <div class="icon">🎬</div><h2>Sample Video</h2>
+      <p>यहाँ अपने वीडियो का छोटा विवरण लिखें।</p>
+      <a class="download" href="#" download onclick="return demoLink(event)">डाउनलोड करें</a>
+    </article>
+    <article class="card" data-category="image" data-name="sample image photo">
+      <div class="icon">🖼️</div><h2>Sample Image</h2>
+      <p>यहाँ अपनी इमेज का छोटा विवरण लिखें।</p>
+      <a class="download" href="#" download onclick="return demoLink(event)">डाउनलोड करें</a>
+    </article>
+    <article class="card" data-category="pdf" data-name="sample pdf document">
+      <div class="icon">📄</div><h2>Sample PDF</h2>
+      <p>यहाँ अपनी PDF का छोटा विवरण लिखें।</p>
+      <a class="download" href="#" download onclick="return demoLink(event)">डाउनलोड करें</a>
+    </article>
+    <article class="card" data-category="audio" data-name="sample audio music">
+      <div class="icon">🎵</div><h2>Sample Audio</h2>
+      <p>यहाँ अपनी ऑडियो फाइल का छोटा विवरण लिखें।</p>
+      <a class="download" href="#" download onclick="return demoLink(event)">डाउनलोड करें</a>
+    </article>
+  </section>
+  <div class="empty" id="empty">कोई फाइल नहीं मिली।</div>
+  <div class="note"><strong>वेबसाइट एडमिन के लिए:</strong> अभी ये नमूना कार्ड हैं। असली डाउनलोड चालू करने के लिए हर बटन के <code>href="#"</code> में अपनी या अनुमति प्राप्त फाइल का सीधा लिंक डालें। बिना अनुमति कॉपीराइट वाली सामग्री साझा न करें।</div>
+</main>
+<footer>© 2026 Sheru Download · उपयोगी और अनुमति-प्राप्त डाउनलोड</footer>
+<script>
+const buttons=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.card')], search=document.getElementById('search');
+let category='all';
+function update(){
+ const q=search.value.trim().toLowerCase();let shown=0;
+ cards.forEach(card=>{
+  const matchCat=category==='all'||card.dataset.category===category;
+  const matchText=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);
+  const visible=matchCat&&matchText;card.style.display=visible?'block':'none';if(visible)shown++;
+ });
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');category=btn.dataset.filter;update();
+}));
+search.addEventListener('input',update);
+function demoLink(event){event.preventDefault();alert('यह नमूना बटन है। असली डाउनलोड के लिए इसमें अपनी फाइल का लिंक जोड़ें।');return false;}
+</script>
+</body>
+</html>
